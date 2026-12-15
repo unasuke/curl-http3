@@ -18,7 +18,7 @@ RUN ~/.cargo/bin/cargo build --package quiche --release --features ffi,pkg-confi
   && ln -s libquiche.so target/release/libquiche.so.0 \
   && mkdir -p boringssl/lib \
   && find target/release \( -name libcrypto.a -o -name libssl.a \) -exec ln -vnf -- '{}' boringssl/lib \; \
-  && find target/release/build/boring-sys-*/out/boringssl -maxdepth 1 -name include -exec ln -vsf -- '../{}' boringssl \;
+  && find target/release/build -type d -path '*/boring-sys*/out/boringssl/include' -exec ln -vsf -- '../{}' boringssl \;
 
 FROM base-fetch AS fetch-curl
 WORKDIR /root
